@@ -1,0 +1,14 @@
+<% if @notifications.present? %>
+  <ul class="list-group">
+    <% @notifications.each do |notif| %>
+      <li class="list-group-item d-flex justify-content-between align-items-start">
+        <div class="me-auto">
+          <%= notif.message %>
+        </div>
+        <%= link_to "Marquer comme vue", notification_path(notif), method: :put, params: { notification: { viewed: true } }, class: "btn btn-sm btn-outline-success" %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p class="text-muted">Aucune nouvelle notification</p>
+<% end %>

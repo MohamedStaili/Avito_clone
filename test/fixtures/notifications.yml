@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  item: one
+  item_type: Item
+  user: one
+
+two:
+  item: two
+  item_type: Item
+  user: two

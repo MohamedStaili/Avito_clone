@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  note: 9.99
+  contenu: MyString
+  date: 2025-04-23 15:49:49
+  user: one
+  annonce: one
+
+two:
+  note: 9.99
+  contenu: MyString
+  date: 2025-04-23 15:49:49
+  user: two
+  annonce: two

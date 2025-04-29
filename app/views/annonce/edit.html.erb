@@ -1,0 +1,40 @@
+<%= render NavigationComponent.new(categorie: @categorie , is_authenticated: authenticated? , user: @user) %>
+<%= render ErrorModalComponent.new(message: flash[:alert]) if flash[:alert].present? %>
+
+<div class="container mt-5">
+  <h2 class="mb-4">Modifier l'annonce</h2>
+
+  <%= form_with model: @annonce, url: annonce_path(@annonce), method: :patch, local: true, class: "card p-4 shadow-sm" do |f| %>
+
+    <div class="mb-3">
+      <%= f.label :titre, "Titre", class: "form-label" %>
+      <%= f.text_field :titre, class: "form-control", required: true %>
+    </div>
+
+    <div class="mb-3">
+      <%= f.label :description, "Description", class: "form-label" %>
+      <%= f.text_area :description, class: "form-control", rows: 5, required: true %>
+    </div>
+
+    <div class="mb-3">
+      <%= f.label :prix, "Prix (MAD)", class: "form-label" %>
+      <%= f.number_field :prix, class: "form-control", step: 0.01, required: true %>
+    </div>
+
+    <div class="mb-3">
+      <%= f.label :etat, "État", class: "form-label" %>
+      <%= f.select :etat, ["Neuf", "Usé"], {}, class: "form-select" %>
+    </div>
+
+    <div class="mb-3">
+      <%= f.label :categorie_id, "Catégorie", class: "form-label" %>
+      <%= f.collection_select :categorie_id, @categorie, :id, :nom, { prompt: "Choisissez une catégorie" }, { class: "form-select" } %>
+    </div>
+
+    <div class="d-flex justify-content-between">
+      <%= f.submit "Mettre à jour", class: "btn btn-success" %>
+      <%= link_to "Annuler", annonce_path(@annonce), class: "btn btn-secondary" %>
+    </div>
+
+  <% end %>
+</div>

@@ -1,0 +1,93 @@
+<header class="bg-light shadow-sm mb-3">
+  <div class="container py-2">
+    <div class="d-flex justify-content-between align-items-center">
+      <!-- Logo -->
+      <div class="logo">
+        <%= image_tag "logo.svg", alt: "Logo Avito", class: "img-fluid", style: "max-height: 50px;" %>
+      </div>
+
+      <%= form_with url: search_annonces_path, method: :get, local: true, class: "d-none d-md-flex flex-grow-1 mx-4", role: "search" do %>
+        <%= text_field_tag :query, params[:query], class: "form-control me-2", placeholder: "Rechercher un produit, une marque..." %>
+        <%= button_tag type: "submit", class: "btn btn-outline-primary" do %>
+          <i class="fas fa-search"></i>
+        <% end %>
+      <% end %>
+
+      <!-- Navigation -->
+      <nav>
+        <ul class="nav">
+          <li class="nav-item">
+            <a class="nav-link text-dark" href="/">Accueil</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="btn btn-primary me-2" href="/annonce/new">Déposer une annonce</a>
+          </li>
+
+          <% if @is_authenticated %>
+            <!-- Profile Badge -->
+            <li class="nav-item">
+              <a class="nav-link text-dark d-flex align-items-center" href="/users/<%= @user.id %>">
+                <% if @user.image.attached? %>
+                  <%= image_tag @user.image, alt: @user.nom, class: "rounded-circle me-2", style: "width: 30px; height: 30px;" %>
+                <% end %>
+                <span>Hi <%= @user.nom %></span>
+              </a>
+            </li>
+
+            <!-- Notifications (ouvre la modale) -->
+            <li class="nav-item">
+              <a class="nav-link text-dark" href="#" data-bs-toggle="modal" data-bs-target="#notificationsModal">
+                <i class="fa-solid fa-bell"></i>
+                <% if @user.unviewed_notifications_count > 0 %>
+                  <span class="badge bg-danger ms-2"><%= @user.unviewed_notifications_count %></span>
+                <% end %>
+              </a>
+            </li>
+
+            <!-- Déconnexion -->
+            <li class="nav-item">
+              <%= button_to "Logout", logout_path, method: :delete, class: "nav-link text-dark btn btn-link", form_class: "d-inline p-0" %>
+            </li>
+          <% else %>
+            <li class="nav-item">
+              <a class="nav-link text-dark" href="/sessions/new">Connexion</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-dark" href="/users/new">Register</a>
+            </li>
+          <% end %>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Modal Notifications -->
+  <div class="modal fade" id="notificationsModal" tabindex="-1" aria-labelledby="notificationsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="notificationsModalLabel">Mes notifications</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+        <div class="modal-body" id="notificationsContent">
+          <p class="text-muted">Chargement des notifications...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white border-top">
+    <div class="container py-2">
+      <ul class="nav overflow-auto flex-nowrap">
+        <% @categorie.each do |category| %>
+          <li class="nav-item me-3">
+            <%= link_to category_search_path(query: category.nom), class: "nav-link px-2 text-muted" do %>
+              <%= category.nom %>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+</header>

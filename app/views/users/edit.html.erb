@@ -1,0 +1,36 @@
+<%= render NavigationComponent.new(categorie: @categorie , is_authenticated: authenticated? , user: @user) %>
+<%= render ErrorModalComponent.new(message: flash[:alert]) if flash[:alert].present? %>
+<%= form_with model: @user, local: true, html: { multipart: true } , class: "container mt-5" do |f| %>
+  <div class="card shadow p-4">
+    <h2 class="mb-4 text-center">Modifier le profil</h2>
+
+    <div class="mb-3">
+      <%= f.label :nom, "Nom", class: "form-label" %>
+      <%= f.text_field :nom, class: "form-control", placeholder: "Entrez votre nom" %>
+    </div>
+
+    <div class="mb-3">
+      <%= f.label :email, "Email", class: "form-label" %>
+      <%= f.email_field :email, class: "form-control", placeholder: "Entrez votre email" %>
+    </div>
+
+    <div class="mb-3">
+      <%= f.label :password, "Mot de passe", class: "form-label" %>
+      <%= f.password_field :password, class: "form-control", placeholder: "Laissez vide si vous ne voulez pas changer" %>
+    </div>
+
+    <div class="mb-3">
+      <%= f.label :password_confirmation, "Confirmation du mot de passe", class: "form-label" %>
+      <%= f.password_field :password_confirmation, class: "form-control", placeholder: "Confirmez le mot de passe" %>
+    </div>
+
+    <div class="mb-3">
+      <%= f.label :image, "Photo de profil", class: "form-label" %>
+      <%= f.file_field :image, class: "form-control" %>
+    </div>
+
+    <div class="text-center">
+      <%= f.submit "Mettre à jour", class: "btn btn-primary" %>
+    </div>
+  </div>
+<% end %>

@@ -1,0 +1,5 @@
+class RemoveCategorieParentFromCategorie < ActiveRecord::Migration[7.2]
+  def change
+    remove_reference :categories, :categorie, null: false, foreign_key: true
+  end
+end

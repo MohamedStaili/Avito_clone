@@ -1,0 +1,99 @@
+<%= render NoticeModalComponent.new(data: @user)%>
+<%= render ErrorModalComponent.new(message: flash[:alert]) if flash[:alert].present? %>
+<div class="container">
+<section class="vh-100">
+  <div class="container-fluid h-custom">
+    <div class="row d-flex justify-content-center align-items-center h-100">
+      
+      <div class="col-md-9 col-lg-6 col-xl-5">
+        <%= image_tag "logo2.jpeg", alt: "Logo Avito", class: "img-fluid" %>
+      </div>
+
+      <div class="col-md-8 col-lg-6 col-xl-4 offset-xl-1">
+        <%= form_with model: @user, local: true, html: { multipart: true } do |f| %>
+
+          <!-- Sign Up with Google -->
+          <div class="d-flex flex-row align-items-center justify-content-center justify-content-lg-start">
+            <p class="lead fw-normal mb-0 me-3">Sign up with</p>
+
+            
+
+            <button type="button" class="btn btn-primary btn-floating mx-1">
+              <i class="fab fa-twitter"></i>
+            </button>
+
+            <button type="button" class="btn btn-primary btn-floating mx-1">
+              <i class="fab fa-linkedin-in"></i>
+            </button>
+          </div>
+
+          <!-- Divider -->
+          <div class="divider d-flex align-items-center my-4">
+            <p class="text-center fw-bold mx-3 mb-0">Or</p>
+          </div>
+
+          <!-- Nom -->
+          <div class="form-outline mb-4">
+            <%= f.text_field :nom, class: "form-control form-control-lg", placeholder: "Votre nom complet" %>
+            <%= f.label :nom, "Nom complet", class: "form-label" %>
+          </div>
+
+          <!-- Email -->
+          <div class="form-outline mb-4">
+            <%= f.email_field :email, class: "form-control form-control-lg", placeholder: "Adresse email valide" %>
+            <%= f.label :email, "Email", class: "form-label" %>
+          </div>
+
+          <!-- Password -->
+          <div class="form-outline mb-4">
+            <%= f.password_field :password, class: "form-control form-control-lg", placeholder: "Mot de passe" %>
+            <%= f.label :password, "Mot de passe", class: "form-label" %>
+          </div>
+          <!-- Password Confirmation -->
+          <div class="form-outline mb-4">
+            <%= f.password_field :password_confirmation, class: "form-control form-control-lg", placeholder: "Repeter le mot de passe " %>
+            <%= f.label :password, "Repeter le mot de passe", class: "form-label" %>
+          </div>
+
+          <!-- Téléphone -->
+          <div class="form-outline mb-4">
+            <%= f.telephone_field :telephone, class: "form-control form-control-lg", placeholder: "Votre numéro de téléphone" %>
+            <%= f.label :telephone, "Téléphone", class: "form-label" %>
+          </div>
+
+          <!-- Photo de profil -->
+          <div class="form-outline mb-4">
+            <%= f.file_field :image, class: "form-control form-control-lg" %>
+            <%= f.label :photo_profile, "Photo de profil", class: "form-label" %>
+          </div>
+
+          <!-- Submit -->
+          <div class="text-center text-lg-start mt-4 pt-2">
+            <%= f.submit "S'inscrire", class: "btn btn-primary btn-lg", style: "padding-left: 2.5rem; padding-right: 2.5rem;" %>
+          </div>
+
+        <% end %>
+      </div>
+
+    </div>
+  </div>
+
+  
+
+    <div>
+      <a href="#!" class="text-white me-4">
+        <i class="fab fa-facebook-f"></i>
+      </a>
+      <a href="#!" class="text-white me-4">
+        <i class="fab fa-twitter"></i>
+      </a>
+      <a href="#!" class="text-white me-4">
+        <i class="fab fa-google"></i>
+      </a>
+      <a href="#!" class="text-white">
+        <i class="fab fa-linkedin-in"></i>
+      </a>
+    </div>
+  </div>
+</section>
+</div>

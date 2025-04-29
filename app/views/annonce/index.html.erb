@@ -1,0 +1,36 @@
+
+<%= render NavigationComponent.new(categorie: @categorie , is_authenticated: authenticated? , user: @user) %>
+      
+  
+  <div class="container">
+    <div class="row">
+      <%if @annonce.any? %>
+  <% @annonce.each do |annonce| %>
+    <div class="col-12 col-md-6 col-lg-4 mb-4">
+  <div class="card h-100 d-flex flex-column shadow-sm" style="min-height: 450px;">
+    
+    <% if annonce.image.attached? %>
+      <%= image_tag url_for(annonce.image), class: "card-img-top", alt: "Image" %>
+    <% end %>
+
+    <div class="card-body d-flex flex-column">
+      <h5 class="card-title"><%= annonce.titre %></h5>
+      
+      <p class="card-text flex-grow-1 text-truncate" style="max-height: 4.5em; overflow: hidden;">
+        <%= truncate(annonce.description, length: 100) %>
+      </p>
+
+      <p class="text-muted"><%= annonce.prix %> MAD</p>
+
+      <%= link_to "Voir l'annonce", annonce_path(annonce), class: "btn btn-primary mt-auto" %>
+    </div>
+  </div>
+</div>
+
+  <% end %>
+  <%else%>
+  <h1>No annonces</h1>
+  <%end%>
+</div>
+
+  </div>

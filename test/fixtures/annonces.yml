@@ -1,0 +1,23 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  titre: MyString
+  description: MyString
+  prix: 9.99
+  datePublication: 2025-04-23 15:43:20
+  etat: MyString
+  statut: MyString
+  user: one
+  categories: one
+  ville: one
+
+two:
+  titre: MyString
+  description: MyString
+  prix: 9.99
+  datePublication: 2025-04-23 15:43:20
+  etat: MyString
+  statut: MyString
+  user: two
+  categories: two
+  ville: two

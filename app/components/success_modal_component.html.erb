@@ -1,0 +1,26 @@
+<!-- app/components/success_modal_component.html.erb -->
+
+<div class="modal fade show" id="successModal" tabindex="-1" role="dialog" aria-labelledby="successModalLabel" aria-modal="true" style="display: block; background: rgba(0, 0, 0, 0.5);">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content shadow-lg rounded-3">
+      
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title" id="successModalLabel">
+          <i class="fas fa-check-circle me-2"></i> Succès
+        </h5>
+        
+      </div>
+      
+      <div class="modal-body">
+        <p class="mb-0"><%= @message %></p>
+      </div>
+      
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="document.getElementById('successModal').remove();">
+          Fermer
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+<!-- app/components/notice_modal_component.html.erb -->
+
+<!-- Modal -->
+<div class="modal fade show" id="errorModal" tabindex="-1" role="dialog" aria-labelledby="errorModalLabel" aria-modal="true" style="display: block; background: rgba(0, 0, 0, 0.5);">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content shadow-lg rounded-3">
+      
+      <div class="modal-header bg-danger text-white">
+        <h5 class="modal-title" id="errorModalLabel">
+          <i class="fas fa-exclamation-triangle me-2"></i> Erreurs de validation
+        </h5>
+        <%= link_to "×", "#", class: "btn-close text-white", data: { dismiss: "modal" }, aria: { label: "Fermer" }, onclick: "document.getElementById('errorModal').remove();" %>
+      </div>
+      
+      <div class="modal-body">
+        <h6><%= pluralize(@data.errors.count, "erreur") %> ont empêché l'enregistrement :</h6>
+        <ul class="list-unstyled mt-3">
+          <% @data.errors.full_messages.each do |message| %>
+            <li class="mb-2"><i class="fas fa-times-circle text-danger me-2"></i> <%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+      
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="document.getElementById('errorModal').remove();">
+          Fermer
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

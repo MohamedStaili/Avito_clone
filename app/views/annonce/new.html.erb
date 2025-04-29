@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Nouvelle Annonce</title>
+  <link rel="stylesheet" href="/assets/form.css">
+</head>
+<body>
+  
+  <%= render NavigationComponent.new(categorie: @categorie , is_authenticated: authenticated? , user: @user) %>
+<%= render ErrorModalComponent.new(message: flash[:alert]) if flash[:alert].present? %>
+  <main class="form-container">
+    <h1>Déposer une nouvelle annonce</h1>
+    <%= form_with model: @annonce, local: true , html: { multipart: true } do |f| %>
+    
+    <% if @annonce.errors.any? %>
+    <div class="alert alert-danger">
+      <h2><%= pluralize(@annonce.errors.count, "erreur") %> ont empêché cette annonce d'être enregistrée :</h2>
+      <ul>
+        <% @annonce.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+      <div class="form-group">
+        <%= f.label :titre, "Titre de l'annonce" %>
+        <%= f.text_field :titre, required: true %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :description %>
+        <%= f.text_area :description, rows: 4 %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :prix %>
+        <%= f.number_field :prix, step: 1, required: true %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :etat %>
+        <%= f.select :etat, ["Neuf", "Bon état", "Usé"], prompt: "Sélectionner l'état" %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :categorie_id, "Catégorie" %>
+        <%= f.collection_select :categorie_id, @categorie, :id, :nom, prompt: "Choisir une catégorie" %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :ville_id, "Ville" %>
+        <%= f.collection_select :ville_id, @ville, :id, :nom, prompt: "Choisir une ville" %>
+      </div>
+      <div class="form-group">
+         <%= f.label :image, "Image de l'annonce" %>
+         <%= f.file_field :image, required: true %>
+      </div>
+
+      
+
+      <div class="form-group">
+        <%= f.submit "Publier l'annonce", class: "submit-btn" %>
+      </div>
+    <% end %>
+  </main>
+</body>
+</html>

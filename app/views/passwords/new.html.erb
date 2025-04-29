@@ -1,0 +1,9 @@
+<%= form_with url: passwords_path, local: true,class: "container mt-5" do |f| %>
+
+    <div data-mdb-input-init class="form-outline mb-4">
+        <%= f.email_field :password, class: "form-control form-control-lg", placeholder: "Enter your new password"%>
+    </div>
+    <div class="text-center text-lg-start mt-4 pt-2">
+        <%= f.submit "Envoyer", class: "btn btn-primary btn-lg", style: "padding-left: 2.5rem; padding-right: 2.5rem" %>
+    </div>
+<% end %>

@@ -1,0 +1,93 @@
+<%= render NavigationComponent.new(categorie: @categorie , is_authenticated: authenticated? , user: @user) %>
+<%= render SuccessModalComponent.new(message: flash[:notice]) %>
+<div class="container py-5">
+  <div class="row">
+    <!-- Colonne image -->
+    <div class="col-md-6">
+      <% if @annonce.image.attached? %>
+        <%= image_tag url_for(@annonce.image), class: "img-fluid rounded shadow" %>
+      <% else %>
+        <p class="text-muted">Aucune image disponible</p>
+      <% end %>
+    </div>
+
+    <!-- Colonne détails -->
+    <div class="col-md-6">
+      <div class="border-bottom mb-3">
+        <h1 class="h3"><%= @annonce.titre %></h1>
+        <p class="h4 text-success fw-bold"><%= @annonce.prix %> MAD</p>
+      </div>
+
+      <p><span class="fw-bold">État :</span> <%= @annonce.etat %></p>
+      <p><span class="fw-bold">Catégorie :</span> <%= @annonce.categorie.nom %></p>
+      <p><span class="fw-bold">Ville :</span> <%= @annonce.ville.nom %></p>
+
+      <div class="mt-4">
+        <h5>Description</h5>
+        <p><%= simple_format(@annonce.description) %></p>
+      </div>
+
+      <div class="mt-4">
+        <button class="btn btn-primary w-100">Contacter le vendeur</button>
+      </div>
+    </div>
+  </div>
+  <div class="row mt-5">
+  <div class="col-md-8 mx-auto">
+    <div class="card shadow-sm">
+      <div class="card-header bg-success text-white">
+        <h5 class="mb-0">Laissez un commentaire</h5>
+      </div>
+      <div class="card-body">
+        <%= form_with model: @commentaire, url: annonce_commentaires_path(@annonce), method: :post, scope: :commentaire, local: true do |f| %>
+          <div class="mb-3">
+            <%= f.label :contenu, "Votre commentaire", class: "form-label" %>
+            <%= f.text_area :contenu, class: "form-control", rows: 4, placeholder: "Écrivez votre avis ici...", required: true %>
+          </div>
+          <div class="text-end">
+            <%= f.submit "Envoyer", class: "btn btn-success" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <% if @annonce.commentaires.any? %>
+  <div class="row mt-5">
+    <div class="col-md-8 mx-auto">
+      <h4 class="mb-4">Commentaires</h4>
+
+      <% @annonce.commentaires.order(created_at: :desc).each do |commentaire| %>
+        <div class="card mb-3 shadow-sm">
+          <div class="card-body">
+            <p class="mb-1"><strong><%= commentaire.user.nom %></strong> <small class="text-muted">- <%= time_ago_in_words(commentaire.created_at) %> ago</small></p>
+            <p class="mb-0"><%= simple_format(commentaire.contenu) %></p>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+<% else %>
+  <div class="row mt-5">
+    <div class="col-md-8 mx-auto">
+      <p class="text-muted text-center">Aucun commentaire pour cette annonce pour l’instant. Soyez le premier à commenter !</p>
+    </div>
+  </div>
+<% end %>
+
+
+  <!-- Infos supplémentaires -->
+  <div class="row mt-5">
+    <div class="col">
+      <div class="bg-light p-4 rounded">
+        <h5>Informations de l'annonce</h5>
+        <ul class="list-unstyled mb-0">
+          <li><strong>Publié le :</strong> <%= @annonce.created_at.strftime("%d %B %Y") %></li>
+          <li><strong>Référence :</strong> AVT<%= @annonce.id.to_s.rjust(5, "0") %></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  
+</div>
