@@ -66,5 +66,5 @@ end
 
 gem "cssbundling-rails", "~> 1.4"
 
-gem "sinatra", "~> 2.0", ">= 2.0.8.1"
+gem "sinatra", "~> 3.2"
 gem "sidekiq", "~> 6.0", ">= 6.0.7"
